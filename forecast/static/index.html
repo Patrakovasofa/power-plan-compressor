@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Прогноз давления КС</title>
+  <link rel="stylesheet" href="/app.css?v=5">
+  <script src="/app.js?v=5" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Прогноз давления</h1>
+
+    <form id="forecast-form">
+      <label>Станция
+        <select id="station" required><option value="" disabled selected>Загрузка…</option></select>
+      </label>
+      <label>Дата
+        <input type="date" id="date" required>
+      </label>
+      <button id="submit" type="submit">Построить прогноз</button>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <section id="results" hidden>
+      <div class="head">
+        <div>
+          <h2 id="result-title"></h2>
+          <p id="result-info"></p>
+        </div>
+        <button id="download" type="button">Скачать CSV</button>
+      </div>
+
+      <div class="charts">
+        <figure>
+          <figcaption>Входное давление, P_in</figcaption>
+          <canvas id="chart-inlet"></canvas>
+        </figure>
+        <figure>
+          <figcaption>Выходное давление, P_out</figcaption>
+          <canvas id="chart-outlet"></canvas>
+        </figure>
+      </div>
+      <p class="legend">
+        <span><i class="l-line"></i>прогноз</span>
+        <span><i class="l-band"></i>90% интервал</span>
+        <span><i class="l-fact"></i>факт</span>
+      </p>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Время</th><th>P_in прогноз</th><th>P_in факт</th><th>P_out прогноз</th><th>P_out факт</th></tr>
+          </thead>
+          <tbody id="forecast-rows"></tbody>
+        </table>
+      </div>
+      <p class="note">* — значение получено интерполяцией; «—» — факт отсутствует.</p>
+    </section>
+  </main>
+</body>
+</html>

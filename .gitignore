@@ -1,0 +1,21 @@
+# Кэш Python
+__pycache__/
+*.pyc
+
+# Обученные модели
+artifacts/models/*.cbm
+artifacts/random_forest/
+
+# Данные и артефакты обучения
+train.csv
+test.csv
+val.csv
+december_metrics.csv
+
+# Виртуальное окружение
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
